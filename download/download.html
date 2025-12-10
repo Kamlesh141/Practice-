@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>Document</title>
+</head>
+<style>
+     body{
+          background-color: black;
+     }
+     .main{
+          padding: 5px 10px;
+          margin:15% auto;
+          width: 25vw;
+          text-align: center;
+     /* height: 100vh; */
+     background-color: bisque;
+     border-radius: 10px;
+}
+
+     p{
+          font-size:20px;
+     }
+     .outer{
+width:90%;
+border-radius: 20px;
+height: 20px;
+          text-align: center;
+
+border:2px solid black;    
+background-color: green;
+     }
+     .inner{
+          font-size: 30px;
+     }
+     .div{
+          align-items: center;
+          display: flex;
+          justify-content:space-around;
+          width:100%;
+          height:6vh;
+     }
+     button{
+          font-size: 20px;
+          padding: 2px 4px;
+          width:10vw;
+          border-radius: 20px;
+     }
+</style>
+<body>
+     <div class="main">
+          <p>click on the button below to download <span style="color: blue;">song.mp3file</span></p>
+     <div class="outer"></div>
+     <div class="div">
+<h2 class="inner">0%</h2>
+     <button class="btn">click</button>
+     </div>
+     
+</div>
+</body>
+<script>
+     let g=0;
+     const btn=document.querySelector('.btn');
+     const inner=document.querySelector('.inner');
+     const outer=document.querySelector('.outer');
+     btn.addEventListener('click',()=>{
+          btn.style.pointerEvents='none';
+          var num=50+(Math.floor(Math.random())*50);
+          // console.log(num);
+         var stop=setInterval(() => {
+          g++;
+          inner.innerHTML=g+'%';
+          outer.style.width=g+'%';     
+          }, num);  
+     setTimeout(()=>{
+          clearInterval(stop);
+          btn.style.innerHTML='downloaded'
+          btn.style.opacity='0.5'
+          console.log('downloaded in',num/100,'second');
+     },num*100);
+     console.log(num);
+})
+</script>
+</html>
